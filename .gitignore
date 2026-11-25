@@ -22,3 +22,8 @@ Desktop.ini
 tmp/
 temp/
 *.tmp
+
+# -- Build output -----------------------------------------
+dist/
+dist-dev/
+node_modules/
