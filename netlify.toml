@@ -1,0 +1,8 @@
+# Netlify builds the site from src/ into dist/. There is nothing to install.
+# Caching and security headers are written to dist/_headers by build.mjs.
+[build]
+  command = "node build.mjs && node --test test/chance.test.mjs test/site.test.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
