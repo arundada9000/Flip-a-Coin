@@ -6,30 +6,27 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  site-check:
-    name: Site check
+  pages:
+    name: Maths and built pages
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: 22
+      - run: npm test
 
-      - name: Validate HTML pages
-        run: |
-          python .github/scripts/check_site.py
-
-  ascii-check:
-    name: ASCII-only source files
+  browser:
+    name: Real browser
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-
-      - name: Check for non-ASCII characters in source files
-        run: |
-          python .github/scripts/check_ascii.py
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run test:browser
