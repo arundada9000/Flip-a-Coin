@@ -1,74 +1,31 @@
-# Contributing to Coin Toss Simulator
+# Contributing
 
-First off - thank you for your interest! Because Coin Toss Simulator is **proprietary software**, the standard open-source contribution flow works a little differently here. Please read this page before doing anything.
+## Ask first
 
-## License Notice - Read First
+EasyFlipping is proprietary. Copying, changing or reusing the code needs written permission from **Arun Neupane**: [arunneupane0000@gmail.com](mailto:arunneupane0000@gmail.com). Say what you would like to do and wait for a yes.
 
-Coin Toss Simulator is **not free for use** and requires **explicit written permission** from the copyright holder for *every* use - including copying, modifying, and contributing code.
+Sending a change gives you no rights to the project, and accepted changes belong to the copyright holder.
 
-Before you fork, clone, or submit anything:
+Bug reports and ideas need no permission. [Open an issue](https://github.com/arundada9000/Flip-a-Coin/issues).
 
-1. Contact **Arun Neupane** - [arunneupane0000@gmail.com](mailto:arunneupane0000@gmail.com)
-2. Explain what you'd like to do (use, modify, contribute).
-3. Wait for written approval.
+## Once you have permission
 
-Submitting a contribution does **not** grant you any rights to the project. All contributions become the property of the copyright holder. If you were invited to contribute, you'll receive explicit permission along with the invitation.
+1. Branch from `main`.
+2. Run `npm run dev` and make your change in `src/`. Never edit `dist/`.
+3. Run `npm test` and `npm run test:browser`.
+4. If you changed the art, the coin or a title, run `node scripts/pictures.mjs` to redraw the icons and share images.
+5. Open a pull request against `main`.
 
-## Ways to Contribute
+## House rules
 
-### 1. Report Bugs
-If the project owner has granted you access, and you find a bug:
+- **No dependencies.** The build, the dev server and the tests use only Node and Chrome.
+- **ASCII in source files.** Use HTML entities or `\u` escapes. No emoji.
+- **Nothing browser-default.** Dialogs, menus, switches and toasts come from `src/js/ui.js`.
+- **Model it on the coin.** Before adding a new kind of element, read [docs/design.md](docs/design.md).
+- **Motion is optional.** It goes in `motion.css` under `prefers-reduced-motion: no-preference`, and the page must be complete without it.
+- **Fairness is not.** Results come from `src/js/chance.js`, before any animation starts.
+- **Write plainly.** Short sentences, no sales talk. Factual claims in articles need a source.
 
-- Search the issue tracker first to avoid duplicates.
-- Open a bug report using the [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.md).
-- Include: browser + OS, exact steps to reproduce, expected vs. actual behavior, and any console output.
+## Commits
 
-### 2. Suggest Features
-- Open a [Feature Request](.github/ISSUE_TEMPLATE/feature_request.md).
-- Describe the problem you're solving and a concrete proposal.
-
-### 3. Write Documentation
-Documentation fixes are always welcome (with permission). Keep the tone practical and beginner-friendly.
-
-### 4. Submit Code
-Once you have written permission and a task is agreed with the maintainer:
-
-1. Create a feature branch: `git checkout -b feat/your-feature`
-2. Keep changes small and focused.
-3. Test the app in your browser (all toss styles, sound, and stats should work).
-4. Commit with a clear message and open a PR against `main`.
-
-## Code Style
-
-- **HTML:** follow the existing structure in `index.html`.
-- **CSS:** 2-space indentation, follow the conventions in `styles.css`.
-- **JavaScript:** 2-space indentation, vanilla ES6+, no build step.
-- **No emojis or non-ASCII characters** in any source file (use plain ASCII only).
-- **No comments** unless they explain *why* (not *what*).
-
-## Commit Convention
-
-Use conventional prefixes so history stays readable:
-
-```
-feat: add new feature
-fix: fix a bug
-docs: documentation only
-chore: tooling / housekeeping
-refactor: code change with no behavior change
-```
-
-## Before You Open a PR
-
-- Test every feature you touched in a real browser (mobile and desktop).
-- Make sure the app still works as an installable PWA (`manifest.json` and `sw.js` intact).
-- Run `git status` and make sure no editor junk (`Thumbs.db`, `.DS_Store`) is staged.
-- Reference the issue your PR closes: `Closes #12`.
-
-## Questions?
-
-Open a discussion or email the maintainer. Please be patient - responses are typically fastest between 1 AM and 3 AM Nepal time (UTC+5:45).
-
----
-
-*Coin Toss Simulator is maintained by [Arun Neupane](https://github.com/arundada9000).*
+`feat:`, `fix:`, `docs:`, `test:`, `ci:` or `chore:`, then what changed.

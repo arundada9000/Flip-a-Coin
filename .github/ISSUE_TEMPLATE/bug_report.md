@@ -1,12 +1,10 @@
 ---
 name: Bug report
-about: Report a bug to help improve Coin Toss Simulator
+about: Report a bug to help improve EasyFlipping
 title: "[Bug] "
 labels: bug
 assignees: ''
 ---
-
-**Important:** This project is proprietary software. Contributing requires explicit written permission (see CONTRIBUTING.md).
 
 ## Describe the bug
 
@@ -37,7 +35,7 @@ If applicable, add screenshots to help explain the problem.
 - Browser: [e.g. Chrome, Firefox, Safari]
 - Browser version: [e.g. 126]
 - Device / OS: [e.g. Desktop Windows 11, iPhone 15]
-- Toss style: [e.g. In-Place, Vertical]
+- Page and what you pressed: [e.g. Decide, swipe on the coin]
 
 ## Additional context
 

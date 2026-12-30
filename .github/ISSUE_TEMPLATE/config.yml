@@ -1,6 +1,6 @@
 blank_issues_enabled: true
 contact_links:
- - name: Coin Toss Simulator website
+ - name: EasyFlipping website
    url: https://easyflipping.netlify.app
    about: Try the live app first - your question may already be answered there.
  - name: Security vulnerability

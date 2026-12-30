@@ -1,12 +1,10 @@
 ---
 name: Feature request
-about: Suggest an idea for Coin Toss Simulator
+about: Suggest an idea for EasyFlipping
 title: "[Feature] "
 labels: enhancement
 assignees: ''
 ---
-
-**Important:** This project is proprietary software. Contributing requires explicit written permission (see CONTRIBUTING.md).
 
 ## Is your feature request related to a problem?
 
