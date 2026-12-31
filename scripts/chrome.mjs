@@ -106,6 +106,17 @@ export async function launch() {
       async click(sel) {
         const b = await api.eval(`(()=>{const e=document.querySelector(${JSON.stringify(sel)}); if(!e) return null; e.scrollIntoView({block:"center",behavior:"instant"}); const r=e.getBoundingClientRect(); return [r.x+r.width/2,r.y+r.height/2]})()`);
         if (!b) throw new Error(`Nothing matches ${sel}`);
+        // like a person, wait until it has stopped moving and nothing covers it
+        const look = () => api.eval(`(()=>{const e=document.querySelector(${JSON.stringify(sel)}); if(!e) return null; const r=e.getBoundingClientRect(); const x=r.x+r.width/2, y=r.y+r.height/2; const t=document.elementFromPoint(x,y); return [x,y,!!t&&(e.contains(t)||t.contains(e)&&!t.matches("html,body,dialog"))]})()`);
+        for (let still = 0, end = Date.now() + 4000; still < 2 && Date.now() < end;) {
+          await api.eval("new Promise((r)=>{setTimeout(r,400);requestAnimationFrame(()=>requestAnimationFrame(r))})"); // two real frames, however slow
+          await sleep(30);
+          const n = await look();
+          if (!n) continue;
+          still = n[2] && Math.hypot(n[0] - b[0], n[1] - b[1]) < 0.6 ? still + 1 : 0;
+          [b[0], b[1]] = n;
+        }
+        b.length = 2;
         await api.mouse("mouseMoved", ...b);
         await api.mouse("mousePressed", ...b);
         await api.mouse("mouseReleased", ...b);

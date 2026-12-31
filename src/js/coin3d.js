@@ -187,6 +187,12 @@ export class Renderer {
   constructor(canvas, onReady) {
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("no webgl2");
+    // 3D faked on the processor runs at a few frames a second. The flat coin is far better there
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      throw new Error("software webgl");
+    }
     this.gl = gl;
     this.canvas = canvas;
     this.faces = new Map();

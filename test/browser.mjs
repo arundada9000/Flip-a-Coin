@@ -69,7 +69,8 @@ const tests = {
     await p.key("Escape");
     await p.until(`!document.querySelector("dialog.menu")`);
     await p.click("#pocket");
-    await p.until(`document.querySelectorAll(".pocket-sheet img.struck").length>=12`);
+    // a 2D context means the flat coin is in use, and that has no struck pictures
+    await p.until(`document.querySelectorAll(".pocket-sheet img.struck").length>=12 || (document.querySelector(".stage-canvas").getContext("2d") && document.querySelector('.pocket-sheet [data-v="gold"]'))`);
     await p.click('.pocket-sheet [data-v="gold"]');
     await p.click('.pocket-sheet [data-v="custom"]');
     await p.eval(`(()=>{const [a,b]=document.querySelectorAll(".own input");a.value="Momo";b.value="Pizza"})()`);
@@ -133,7 +134,7 @@ const tests = {
     const b = await p.eval(`[...document.querySelectorAll("main button")].findIndex(b=>/million/.test(b.textContent))`);
     const ms = await p.eval(`(()=>{const t=performance.now();[...document.querySelectorAll("main button")][${b}].click();return performance.now()-t})()`);
     await p.until(`/million|1,000,000/.test(document.querySelector("#l-story").textContent)`);
-    await sleep(1100); // the numbers roll
+    await p.until(`["#l-h","#l-t"].reduce((n,s)=>n+Number(document.querySelector(s).textContent.replace(/,/g,"")),0)===1e6`); // the numbers roll
     const [h, t] = await p.eval(`["#l-h","#l-t"].map(s=>Number(document.querySelector(s).textContent.replace(/,/g,"")))`);
     ok(h + t === 1e6 && Math.abs(h - 5e5) < 3000, `${h} + ${t}`);
     ok(ms < 1500, `took ${ms} ms`);
@@ -241,8 +242,8 @@ const tests = {
     for (const path of ["/", "/blog/penneys-game", "/developer", "/faq"]) {
       await p.go(url + path); await sleep(300);
       const h = await p.eval("document.documentElement.scrollHeight");
-      for (let y = 0; y < h; y += 500) { await p.eval(`scrollTo({top:${y},behavior:"instant"})`); await sleep(45); }
-      await sleep(300);
+      for (let y = 0; y < h; y += 500) { await p.eval(`scrollTo({top:${y},behavior:"instant"});new Promise((r)=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,20))))`); }
+      await p.until(`!document.querySelector(".wait")`, 2500).catch(() => {});
       const left = await p.eval(`document.querySelectorAll(".wait").length`);
       ok(left === 0, `${path}: ${left} still hidden`);
     }
@@ -293,7 +294,7 @@ async function run(name) {
     await p.close();
   } catch (e) { failed++; console.log(`FAIL  ${name}\n      ${e.message}`); }
 }
-await Promise.all([0, 1, 2].map(async () => { while (queue.length) await run(queue.shift()); }));
+await Promise.all((process.env.CI ? [0, 1] : [0, 1, 2]).map(async () => { while (queue.length) await run(queue.shift()); }));
 for (const n of last) await run(n);
 await chrome.close();
 server.close();
